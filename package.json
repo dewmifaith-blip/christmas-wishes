@@ -1,0 +1,9 @@
+{
+  "name": "christmas-wishes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Christmas wish wall. Visitors leave a wish with their name; wishes are stored with Netlify Blobs.",
+  "dependencies": {
+    "@netlify/blobs": "^8.0.0"
+  }
+}

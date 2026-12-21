@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Christmas wishes</title>
+  <meta name="description" content="Leave a wish with your name. Every wish hangs on the wall for everyone to read.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='%23ffc76b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400;1,600&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <div class="lights" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="eyebrow">Christmas 2026</p>
+      <h1>Make a <em>wish</em></h1>
+      <p class="lede">Write a wish and sign it with your name. Everyone who opens this page can read it.</p>
+      <button class="music" id="music" type="button" aria-pressed="false">
+        <span class="notes" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="music-label">Play the music</span>
+      </button>
+    </header>
+
+    <section class="card-write" aria-labelledby="write-title">
+      <h2 id="write-title">Your wish</h2>
+      <form id="wish-form" class="write" novalidate>
+        <label class="field">
+          <span>Your name</span>
+          <input id="name" name="name" maxlength="40" autocomplete="name" placeholder="The name people will see">
+        </label>
+        <label class="field">
+          <span>Your wish</span>
+          <textarea id="text" name="text" maxlength="400" placeholder="For the year ahead, for someone you love, for a quiet winter..."></textarea>
+        </label>
+        <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="write-foot">
+          <p id="form-status" class="status" role="status"></p>
+          <button class="btn" id="post" type="submit">Hang my wish</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="wall-section" aria-labelledby="wall-title">
+      <div class="wall-head">
+        <div>
+          <h2 id="wall-title">The wish wall</h2>
+          <p class="sub">Newest first. Search a name to find their wishes.</p>
+        </div>
+        <label class="find">
+          <span>Find by name</span>
+          <input id="find" type="search" placeholder="Name" autocomplete="off">
+        </label>
+      </div>
+      <p id="wall-status" class="status" role="status"></p>
+      <div id="wall" class="wall"></div>
+    </section>
+
+    <footer class="foot">Wishes are saved on this site. Anyone with the link can read them.</footer>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
