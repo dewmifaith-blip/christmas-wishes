@@ -1,0 +1,370 @@
+/* Look: a violet night with rising wish-sparks, a string of fairy lights, and
+   wishes written on paper tags that sway gently from the top of each card. */
+:root {
+  --night: #0e1026;
+  --night-2: #171a38;
+  --cream: #fff3dc;
+  --lamp: #ffc76b;
+  --rose: #ff9ab0;
+  --mint: #a6e6cc;
+  --violet: #8f7cff;
+  --muted: #bcb9dc;
+  --ink: #2a1f33;
+  --line: rgba(255, 243, 220, 0.14);
+  --p0: #fff3dc;
+  --p1: #ffd6c2;
+  --p2: #cdf0df;
+  --p3: #ffc9d6;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  background:
+    radial-gradient(70vw 50vh at 85% -10%, rgba(143, 124, 255, 0.35), transparent 70%),
+    radial-gradient(60vw 50vh at -10% 40%, rgba(255, 154, 176, 0.16), transparent 70%),
+    var(--night);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: 56px;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* Fairy lights: a wire with glowing bulbs that twinkle. */
+.lights {
+  height: 28px;
+  margin-top: 6px;
+  background:
+    linear-gradient(var(--line), var(--line)) 0 12px / 100% 2px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--lamp) 0 3px, transparent 4px) 0 0 / 36px 28px repeat-x;
+  animation: twinkle 2.8s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* Hero */
+.hero { padding: 26px 0 0; }
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+h1 {
+  margin: 14px 0 10px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(44px, 11vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--cream);
+}
+h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--lamp);
+  text-shadow: 0 0 28px rgba(255, 199, 107, 0.45);
+}
+.lede {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.music {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 243, 220, 0.06);
+  color: var(--cream);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.music:disabled { opacity: 0.5; cursor: default; }
+.notes {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+.notes i {
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--rose);
+}
+.music[aria-pressed="true"] .notes i { animation: bob 0.9s ease-in-out infinite alternate; }
+.music[aria-pressed="true"] .notes i:nth-child(2) { animation-delay: -0.4s; }
+.music[aria-pressed="true"] .notes i:nth-child(3) { animation-delay: -0.2s; }
+@keyframes bob {
+  from { height: 4px; }
+  to { height: 14px; }
+}
+
+/* Writing card */
+.card-write {
+  position: relative;
+  margin-top: 40px;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(160deg, rgba(255, 243, 220, 0.1), rgba(255, 243, 220, 0.02)),
+    var(--night-2);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+.card-write h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1;
+}
+.write {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.field,
+.find {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.field > span,
+.find > span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(8, 9, 24, 0.55);
+  color: var(--cream);
+  font: inherit;
+  font-size: 16px;
+}
+input::placeholder,
+textarea::placeholder { color: rgba(255, 243, 220, 0.4); }
+textarea {
+  min-height: 110px;
+  resize: vertical;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.4;
+}
+input:disabled,
+textarea:disabled { opacity: 0.5; }
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.music:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 2px;
+}
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.write-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.btn {
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--lamp), var(--rose));
+  color: #2a1630;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -10px rgba(255, 154, 176, 0.8);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+.status {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 14px;
+  color: var(--muted);
+}
+.status.err { color: #ffb4a8; }
+
+/* Wall */
+.wall-section { margin-top: 64px; }
+.wall-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.wall-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.sub {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+.find { width: min(100%, 260px); }
+.wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px 24px;
+  margin-top: 26px;
+}
+@media (min-width: 600px) {
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* A wish: a paper tag hanging from a thread, swaying gently. */
+.wish {
+  position: relative;
+  min-width: 0;
+  margin-top: 22px;
+  padding: 26px 22px 20px;
+  border-radius: 4px 22px 4px 22px;
+  background: var(--paper, var(--p0));
+  color: var(--ink);
+  box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.7);
+  transform-origin: 50% 0;
+  animation: sway 7s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+.wish:hover { animation-play-state: paused; }
+.wish::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 243, 220, 0.55);
+}
+.wish::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 5px);
+  top: -27px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lamp);
+  box-shadow: 0 0 12px var(--lamp);
+}
+@keyframes sway {
+  from { transform: rotate(calc(var(--tilt, 0deg) - 1.2deg)); }
+  to { transform: rotate(calc(var(--tilt, 0deg) + 1.2deg)); }
+}
+.wish-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.wish-text {
+  margin: 12px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.45;
+}
+.wish-at {
+  display: block;
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: rgba(42, 31, 51, 0.6);
+}
+.empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 28px;
+  border: 1px dashed var(--line);
+  border-radius: 22px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.foot {
+  margin-top: 64px;
+  font-size: 13px;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lights,
+  .wish,
+  .music[aria-pressed="true"] .notes i { animation: none !important; }
+}
